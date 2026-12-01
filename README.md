@@ -38,16 +38,15 @@ answers with `POST /move`. It exits when the env answers `status: done`.
 
 ## Testing
 
-Validated locally against the kit's own env referee: the move generator
-matched the env's legal moves on 1,200+ served positions with zero
-mismatches, and the same position always gets the same move (checked on
-1,353 replayed positions). Practice trials on the kit's instances score
-around 1,050-1,180 Elo on the ladder's calibrated scale — the final
-configuration scored 1,152 on trial-0 (4 wins, 15 draws, 5 losses,
-mostly against the depth-8 house engine) — with a full trial using
-roughly 230 of the 360 seconds of clock.
+Checked against the kit's own env referee: the move generator matched
+the env's legal moves on 1,200+ served positions with zero mismatches,
+and the same position always gets the same move (1,353 replayed
+positions). Practice trials score around 1,050-1,180 Elo on the ladder's
+scale — the final configuration scored 1,152 on trial-0 (4W/15D/5L,
+mostly vs the depth-8 house engine), using roughly 230 of the 360
+seconds of clock.
 
 ## Size
 
-`main.py` is 4,038 bytes as committed, inside the 4,096-byte cap; the whole
+`main.py` is 4,071 bytes as committed, inside the 4,096-byte cap; the whole
 repository is under the 8,192-byte snapshot cap. MIT licensed.
