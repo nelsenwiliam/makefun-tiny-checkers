@@ -125,7 +125,7 @@ def RT(b,s,ms):
    best=bm
   except X:break
  return best
-def CH(po,legal):
+def CH(po,legal,gn):
  global BD
  b=[0]*64;p=po.split()
  for i,ch in enumerate(p[0]):
@@ -137,9 +137,10 @@ def CH(po,legal):
   ms.append(tuple((int(m[i+1])-1)*8+ord(m[i])-97 for i in range(0,len(m),2)))
  if len(ms)==1:return legal[0]
  BD=24000 if sum(1 for x in b if x)<=12 else 12000
+ if gn<9:BD=BD*3//2
  return ''.join(F[x%8]+str(x//8+1)for x in RT(b,s,ms))
 while 1:
  g=P('/game',{})
  if g['status']=='done':break
  while g['status']=='your_move':
-  g=P('/move',{'game':g['game'],'move':CH(g['position'],g['legal_moves'])})
+  g=P('/move',{'game':g['game'],'move':CH(g['position'],g['legal_moves'],g['game'])})

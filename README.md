@@ -13,8 +13,9 @@ random mover up to alpha-beta engines giving a man or two of odds.
 ## The engine
 
 - Negamax alpha-beta with iterative deepening under a fixed node budget
-  (12,000 nodes a move in the middlegame, 24,000 with 12 pieces or fewer),
-  so every trial replays deterministically — no clock, no randomness.
+  (18,000 nodes a move in games 1-8, 12,000 after, doubled with 12 pieces
+  or fewer), so every trial replays deterministically — no clock, no
+  randomness.
 - Transposition table with exact/lower/upper bounds, capture-first move
   ordering with crowning and advancement bonuses, and quiescence search
   through forced captures.
@@ -39,10 +40,12 @@ answers with `POST /move`. It exits when the env answers `status: done`.
 
 Validated locally against the kit's own env referee: the move generator
 matched the env's legal moves on 1,200+ served positions with zero
-mismatches. Practice trials on the kit's trial-0 instance score around
-1,180 Elo on the ladder's calibrated scale (draws against the depth-8
-house engine, a win against it in one trial), with a full trial using
-roughly 240 of the 360 seconds of clock.
+mismatches, and the same position always gets the same move (checked on
+1,353 replayed positions). Practice trials on the kit's instances score
+around 1,050-1,180 Elo on the ladder's calibrated scale — the final
+configuration scored 1,152 on trial-0 (4 wins, 15 draws, 5 losses,
+mostly against the depth-8 house engine) — with a full trial using
+roughly 230 of the 360 seconds of clock.
 
 ## Size
 
